@@ -1,0 +1,711 @@
+Voici le fichier index.html complet, propre et sans erreur de syntaxe (le bloc précédent contenait des coupures de balises dans la partie JavaScript). Copiez l'intégralité du code ci-dessous et enregistrez-le sous le nom index.html.
+html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devis &amp; Relances WhatsApp — FCFA</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #5a6877;
+      --border: #d9e0e7;
+      --primary: #0f5c4d;
+      --primary-dark: #0a4237;
+      --whatsapp: #1b8f4c;
+      --warn: #b45309;
+      --danger: #b42318;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(15, 92, 77, 0.2);
+      border-color: var(--primary);
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 2.2fr 0.7fr 1.1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .item-row {
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        background: #fafbfc;
+      }
+      .item-row .col-label,
+      .item-row .col-del {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-del {
+      background: #fef3f2;
+      color: var(--danger);
+      border: 1px solid #fecdca;
+      padding: 10px 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .total-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #eef6f4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .notice {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #eef2f6;
+      color: var(--text);
+    }
+
+    #print-sheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-sheet {
+        display: block !important;
+        padding: 16px;
+        color: #111;
+      }
+      #print-sheet .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0f5c4d;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+      }
+      #print-sheet table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+      }
+      #print-sheet th,
+      #print-sheet td {
+        border: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 0.92rem;
+      }
+      #print-sheet th {
+        background: #f1f5f9;
+      }
+      #print-sheet .right {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container no-print">
+    <header>
+      <h1>Devis, Pré-factures &amp; Relances WhatsApp</h1>
+      <p>Outil simple en FCFA avec sauvegarde locale dans le navigateur et export PDF.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Informations de base</h2>
+      <div class="grid">
+        <div>
+          <label for="docType">Type de document</label>
+          <select id="docType">
+            <option value="Devis">Devis</option>
+            <option value="Pré-facture / Bon de commande">Pré-facture / Bon de commande</option>
+            <option value="Reçu de paiement">Reçu de paiement</option>
+          </select>
+        </div>
+        <div>
+          <label for="docRef">Référence</label>
+          <input id="docRef" type="text" placeholder="Ex. DEV-2026-001" />
+        </div>
+        <div>
+          <label for="bizName">Nom de votre entreprise</label>
+          <input id="bizName" type="text" placeholder="Ex. Atelier Horizon Cotonou" />
+        </div>
+        <div>
+          <label for="bizPay">Moyen de règlement (MoMo / Moov / Virement)</label>
+          <input id="bizPay" type="text" placeholder="Ex. MTN MoMo : 01 97 00 00 00" />
+        </div>
+        <div>
+          <label for="clientName">Nom du client</label>
+          <input id="clientName" type="text" placeholder="Ex. Société Bénin Plus" />
+        </div>
+        <div>
+          <label for="clientPhone">WhatsApp du client (+229 01...)</label>
+          <input id="clientPhone" type="tel" placeholder="Ex. 01 96 00 00 00 ou +2290196000000" />
+        </div>
+        <div>
+          <label for="dueDate">Échéance / Validité</label>
+          <input id="dueDate" type="date" />
+        </div>
+        <div>
+          <label for="status">Statut</label>
+          <select id="status">
+            <option value="En attente">En attente</option>
+            <option value="Payé">Payé</option>
+            <option value="En retard">En retard</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Produits ou services (FCFA)</h2>
+      <div id="itemsList" class="items-list"></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-outline" id="addItemBtn">+ Ajouter une ligne</button>
+      </div>
+
+      <div class="total-box">
+        <span>Total général</span>
+        <span id="grandTotal">0 FCFA</span>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label for="note">Note ou condition (facultatif)</label>
+        <textarea id="note" rows="2" placeholder="Ex. Acompte de 50 % à la commande, livraison sous 72 h."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="saveBtn">Enregistrer</button>
+        <button type="button" class="btn btn-outline" id="printBtn">Imprimer / PDF</button>
+        <button type="button" class="btn btn-wa" id="waQuoteBtn">Envoyer sur WhatsApp</button>
+        <button type="button" class="btn btn-warn" id="waRemindBtn">Relancer sur WhatsApp</button>
+        <button type="button" class="btn btn-outline" id="resetBtn">Nouveau</button>
+      </div>
+
+      <p class="notice">
+        Document de gestion interne (devis, pré-facture ou suivi de paiement). Pour une facture fiscale officielle au Bénin, émettez la facture normalisée sur le dispositif MECeF / e-MECeF de la DGI.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Historique enregistré sur cet appareil</h2>
+      <div id="historyList"></div>
+    </section>
+  </div>
+
+  <div id="print-sheet"></div>
+
+  <script>
+    const STORAGE_KEY = "devis_relances_benin_v1";
+    const PROFILE_KEY = "devis_relances_benin_profil_v1";
+
+    const els = {
+      docType: document.getElementById("docType"),
+      docRef: document.getElementById("docRef"),
+      bizName: document.getElementById("bizName"),
+      bizPay: document.getElementById("bizPay"),
+      clientName: document.getElementById("clientName"),
+      clientPhone: document.getElementById("clientPhone"),
+      dueDate: document.getElementById("dueDate"),
+      status: document.getElementById("status"),
+      note: document.getElementById("note"),
+      itemsList: document.getElementById("itemsList"),
+      grandTotal: document.getElementById("grandTotal"),
+      historyList: document.getElementById("historyList"),
+      printSheet: document.getElementById("print-sheet")
+    };
+
+    let items = [
+      { label: "Prestation principale", qty: 1, price: 25000 }
+    ];
+
+Utilisez le code avec précaution.
+function formatFCFA(amount) {
+const n = Math.round(Number(amount) || 0);
+return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+}
+function escapeHtml(str) {
+return String(str || "")
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """);
+}
+function normalizeBeninPhone(raw) {
+let digits = String(raw || "").replace(/\D/g, "");
+if (digits.startsWith("00229")) {
+digits = digits.slice(2);
+}
+if (digits.startsWith("229")) {
+return digits;
+}
+if (digits.length === 10 && digits.startsWith("01")) {
+return "229" + digits;
+}
+if (digits.length === 8) {
+return "22901" + digits;
+}
+return digits;
+}
+function getHistory() {
+try {
+const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+return Array.isArray(parsed) ? parsed : [];
+} catch {
+return [];
+}
+}
+function saveHistory(list) {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+function defaultRef() {
+const now = new Date();
+const y = now.getFullYear();
+const m = String(now.getMonth() + 1).padStart(2, "0");
+const d = String(now.getDate()).padStart(2, "0");
+const seq = String(getHistory().length + 1).padStart(3, "0");
+return "DEV-" + y + m + d + "-" + seq;
+}
+function loadProfile() {
+try {
+const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+if (p.bizName) els.bizName.value = p.bizName;
+if (p.bizPay) els.bizPay.value = p.bizPay;
+} catch {}
+}
+function saveProfile() {
+localStorage.setItem(
+PROFILE_KEY,
+JSON.stringify({
+bizName: els.bizName.value.trim(),
+bizPay: els.bizPay.value.trim()
+})
+);
+}
+function computeTotal() {
+return items.reduce((sum, it) => {
+const q = Math.max(0, Number(it.qty) || 0);
+const p = Math.max(0, Number(it.price) || 0);
+return sum + q * p;
+}, 0);
+}
+function renderItems() {
+els.itemsList.innerHTML = "";
+items.forEach((item, idx) => {
+const row = document.createElement("div");
+row.className = "item-row";
+row.innerHTML =
+'' +
+'Libellé' +
+'' +
+'' +
+'' +
+'Qté' +
+'' +
+'' +
+'' +
+'Prix unitaire' +
+'' +
+'' +
+'' +
+'Suppr.' +
+'';
+els.itemsList.appendChild(row);
+});
+els.grandTotal.textContent = formatFCFA(computeTotal());
+}
+function collectCurrentDoc() {
+saveProfile();
+const ref = els.docRef.value.trim() || defaultRef();
+els.docRef.value = ref;
+return {
+id: ref + "-" + Date.now(),
+ref: ref,
+docType: els.docType.value,
+bizName: els.bizName.value.trim() || "Notre entreprise",
+bizPay: els.bizPay.value.trim(),
+clientName: els.clientName.value.trim() || "Client",
+clientPhone: els.clientPhone.value.trim(),
+dueDate: els.dueDate.value,
+status: els.status.value,
+note: els.note.value.trim(),
+items: items.map(it => ({
+label: it.label.trim() || "Article",
+qty: Number(it.qty) || 0,
+price: Number(it.price) || 0
+})),
+total: computeTotal(),
+savedAt: new Date().toLocaleDateString("fr-FR")
+};
+}
+function renderPrintSheet(doc) {
+const rows = doc.items.map(it =>
+"" +
+"" + escapeHtml(it.label) + "" +
+"<td class="right">" + it.qty + "" +
+"<td class="right">" + formatFCFA(it.price) + "" +
+"<td class="right">" + formatFCFA(it.qty * it.price) + "" +
+""
+).join("");
+els.printSheet.innerHTML =
+'' +
+'' +
+'' + escapeHtml(doc.bizName) + '' +
+(doc.bizPay ? '' + escapeHtml(doc.bizPay) + '' : '') +
+'' +
+'' +
+'' + escapeHtml(doc.docType) + '' +
+'Réf. : ' + escapeHtml(doc.ref) + '' +
+'Date : ' + escapeHtml(doc.savedAt) +
+(doc.dueDate ? 'Échéance : ' + escapeHtml(doc.dueDate) : '') +
+'' +
+'' +
+'Client : ' + escapeHtml(doc.clientName) +
+(doc.clientPhone ? ' — Tél. : ' + escapeHtml(doc.clientPhone) : '') +
+' — Statut : ' + escapeHtml(doc.status) + '' +
+'' +
+'' +
+'' +
+'Désignation' +
+'Qté' +
+'PU (FCFA)' +
+'Montant' +
+'' +
+'' +
+'' +
+rows +
+'' +
+'Total général' +
+'' + formatFCFA(doc.total) + '' +
+'' +
+'' +
+'' +
+(doc.note ? 'Conditions : ' + escapeHtml(doc.note) + '' : '') +
+'Document de suivi commercial (hors facture fiscale normalisée MECeF / e-MECeF DGI).';
+}
+function openWhatsApp(doc, mode) {
+const phone = normalizeBeninPhone(doc.clientPhone);
+if (!phone) {
+alert("Renseignez d'abord le numéro WhatsApp du client (ex. 01 96 00 00 00).");
+els.clientPhone.focus();
+return;
+}
+const lines = doc.items
+.map(it => "- " + it.label + " (x" + it.qty + ") : " + formatFCFA(it.qty * it.price))
+.join("\n");
+let message = "";
+if (mode === "remind") {
+message =
+"Bonjour " + doc.clientName + ",\n" +
+"Petit rappel courtois concernant " + doc.docType.toLowerCase() + " réf. " + doc.ref + " d'un montant de " + formatFCFA(doc.total) +
+(doc.dueDate ? " (échéance : " + doc.dueDate + ")" : "") + ".\n" +
+(doc.bizPay ? "Règlement possible via : " + doc.bizPay + ".\n" : "") +
+"Merci de nous confirmer dès que c'est fait. Belle journée — " + doc.bizName;
+} else {
+message =
+"Bonjour " + doc.clientName + ",\n" +
+"Voici votre " + doc.docType.toLowerCase() + " (" + doc.ref + ") préparé par " + doc.bizName + " :\n" +
+lines + "\n" +
+"Total : " + formatFCFA(doc.total) + "\n" +
+(doc.bizPay ? "Règlement : " + doc.bizPay + "\n" : "") +
+(doc.note ? "Note : " + doc.note + "\n" : "") +
+"Restons disponibles pour valider ensemble.";
+}
+const url = "wa.me" + phone + "?text=" + encodeURIComponent(message);
+window.open(url, "_blank", "noopener");
+}
+function renderHistory() {
+const list = getHistory();
+if (!list.length) {
+els.historyList.innerHTML = 'Aucun document enregistré pour le moment.';
+return;
+}
+els.historyList.innerHTML = "";
+list.slice(0, 20).forEach((doc, idx) => {
+const div = document.createElement("div");
+div.className = "history-item";
+div.innerHTML =
+'' +
+'' + escapeHtml(doc.ref) + ' — ' + escapeHtml(doc.clientName) + ' ' +
+'' + escapeHtml(doc.status) + '' +
+'' +
+escapeHtml(doc.docType) + ' · ' + formatFCFA(doc.total) + ' · ' + escapeHtml(doc.savedAt) +
+'' +
+'' +
+'' +
+'Ouvrir' +
+'Suppr.' +
+'';
+els.historyList.appendChild(div);
+});
+}
+els.itemsList.addEventListener("input", e => {
+const idx = Number(e.target.dataset.idx);
+const field = e.target.dataset.field;
+if (Number.isNaN(idx) || !field) return;
+items[idx][field] = e.target.value;
+els.grandTotal.textContent = formatFCFA(computeTotal());
+});
+els.itemsList.addEventListener("click", e => {
+const del = e.target.dataset.del;
+if (del === undefined) return;
+if (items.length === 1) {
+items = [{ label: "", qty: 1, price: 0 }];
+} else {
+items.splice(Number(del), 1);
+}
+renderItems();
+});
+document.getElementById("addItemBtn").addEventListener("click", () => {
+items.push({ label: "", qty: 1, price: 0 });
+renderItems();
+});
+document.getElementById("saveBtn").addEventListener("click", () => {
+const doc = collectCurrentDoc();
+const list = getHistory();
+const existingIndex = list.findIndex(x => x.ref === doc.ref);
+if (existingIndex >= 0) {
+list[existingIndex] = doc;
+} else {
+list.unshift(doc);
+}
+saveHistory(list);
+renderHistory();
+alert("Document " + doc.ref + " enregistré sur cet appareil.");
+});
+document.getElementById("printBtn").addEventListener("click", () => {
+const doc = collectCurrentDoc();
+renderPrintSheet(doc);
+window.print();
+});
+document.getElementById("waQuoteBtn").addEventListener("click", () => {
+openWhatsApp(collectCurrentDoc(), "quote");
+});
+document.getElementById("waRemindBtn").addEventListener("click", () => {
+openWhatsApp(collectCurrentDoc(), "remind");
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+els.docRef.value = defaultRef();
+els.clientName.value = "";
+els.clientPhone.value = "";
+els.status.value = "En attente";
+els.note.value = "";
+items = [{ label: "", qty: 1, price: 0 }];
+renderItems();
+});
+els.historyList.addEventListener("click", e => {
+const loadIdx = e.target.dataset.load;
+const remIdx = e.target.dataset.remove;
+const list = getHistory();
+if (loadIdx !== undefined) {
+const doc = list[Number(loadIdx)];
+if (!doc) return;
+els.docType.value = doc.docType;
+els.docRef.value = doc.ref;
+els.bizName.value = doc.bizName;
+els.bizPay.value = doc.bizPay;
+els.clientName.value = doc.clientName;
+els.clientPhone.value = doc.clientPhone;
+els.dueDate.value = doc.dueDate || "";
+els.status.value = doc.status || "En attente";
+els.note.value = doc.note || "";
+items = Array.isArray(doc.items) && doc.items.length
+? doc.items.map(it => ({ ...it }))
+: [{ label: "", qty: 1, price: 0 }];
+renderItems();
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+if (remIdx !== undefined) {
+list.splice(Number(remIdx), 1);
+saveHistory(list);
+renderHistory();
+}
+});
+loadProfile();
+els.docRef.value = defaultRef();
+renderItems();
+renderHistory();
+
+
+
+### Vérification en 10 secondes
+* Ouvrez un éditeur simple (Bloc-notes, VS Code, TextEdit en mode texte brut), collez le code et enregistrez sous **`index.html`**.
+* Double-cliquez sur le fichier pour l'ouvrir dans votre navigateur (Chrome, Edge, Safari) : vérifiez que **Total général** affiche `25 000 FCFA` et que le bouton **+ Ajouter une ligne** ajoute bien une ligne.
+
+<FollowUp>
+Souhaitez-vous que je vous aide maintenant sur :
+* La **mise en ligne gratuite** (lien partageable sur téléphone via Netlify Drop ou GitHub Pages)
+* Le **script WhatsApp de prospection** pour vendre la mise en place aux 5 premiers clients
+</FollowUp>
