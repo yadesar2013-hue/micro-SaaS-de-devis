@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devis &amp; Facture Pro Forma — Bénin (FCFA)</title>
+<title>Devis &amp; Facture Pro Forma — FCFA</title>
 <style>
   :root {
     --brand: #ed5312;
-    --brand-dark: #c94108;
     --brand-light: #fff4ef;
     --navy: #162338;
     --bg: #f1f4f9;
@@ -88,7 +87,7 @@
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 999px;
   }
 
@@ -128,7 +127,7 @@
   }
 
   input:focus, select:focus, textarea:focus {
-    outline: 2px solid rgba(237, 83, 18, 0.2);
+    outline: 2px solid rgba(237, 83, 18, 0.25);
     border-color: var(--brand);
   }
 
@@ -136,7 +135,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 10px 12px;
+    padding: 12px;
     background: var(--brand-light);
     border: 1px dashed var(--brand);
     border-radius: 10px;
@@ -200,8 +199,6 @@
     gap: 6px;
   }
 
-  .btn-brand { background: var(--brand); color: #fff; }
-  .btn-brand:hover { background: var(--brand-dark); }
   .btn-navy { background: var(--navy); color: #fff; }
   .btn-wa { background: var(--wa); color: #fff; }
   .btn-rel { background: var(--warn); color: #fff; }
@@ -228,7 +225,14 @@
     gap: 8px;
   }
 
-  /* Aperçu visuel du document (écran + impression PDF) */
+  .preview-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 18px 0 8px;
+  }
+
+  /* Aperçu du document final (écran + impression PDF) */
   .doc-sheet {
     background: #fff;
     border: 1px solid var(--border);
@@ -261,7 +265,7 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    max-width: 58%;
+    max-width: 62%;
   }
 
   @media (max-width: 640px) {
@@ -269,8 +273,8 @@
   }
 
   .doc-logo {
-    width: 76px;
-    height: 76px;
+    width: 78px;
+    height: 78px;
     object-fit: contain;
     border-radius: 8px;
     border: 1px solid #eef2f6;
@@ -280,13 +284,20 @@
   }
 
   .doc-company h2 {
-    margin: 0 0 4px;
+    margin: 0 0 3px;
     font-size: 1.2rem;
     color: var(--navy);
   }
 
+  .doc-slogan {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin-bottom: 5px;
+  }
+
   .doc-meta-lines {
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     color: var(--muted);
     line-height: 1.5;
   }
@@ -298,10 +309,10 @@
   .doc-type-tag {
     display: inline-block;
     background: var(--brand-light);
-    color: var(--brand-dark);
-    border: 1px solid rgba(237, 83, 18, 0.3);
+    color: var(--brand);
+    border: 1px solid var(--brand);
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.98rem;
     padding: 5px 12px;
     border-radius: 8px;
     text-transform: uppercase;
@@ -355,16 +366,24 @@
 
   .doc-total-card {
     background: var(--brand-light);
-    border: 1px solid rgba(237, 83, 18, 0.35);
+    border: 1px solid var(--brand);
     border-radius: 8px;
     padding: 10px 18px;
-    min-width: 250px;
+    min-width: 260px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 800;
     color: var(--navy);
     font-size: 1.05rem;
+  }
+
+  .doc-note {
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
   }
 
   .doc-footer {
@@ -403,14 +422,14 @@
 
 <div class="container">
 
-  <!-- BLOC 1 : IDENTITÉ ENTREPRISE -->
+  <!-- SECTION 1 : IDENTITÉ DE VOTRE ENTREPRISE -->
   <section class="card no-print">
     <h2 class="card-title"><span class="pill">1</span> Votre entreprise (mémorisée automatiquement)</h2>
 
     <div class="logo-box">
       <div class="logo-preview" id="logoPreview">Aucun logo</div>
       <div style="flex:1; min-width:200px;">
-        <label for="logoInput">Logo de l'entreprise (PNG ou JPG)</label>
+        <label for="logoInput">Logo de votre entreprise (PNG ou JPG)</label>
         <input id="logoInput" type="file" accept="image/*" onchange="chargerLogo(event)">
       </div>
       <button type="button" class="btn-light" onclick="effacerLogo()">Retirer le logo</button>
@@ -418,19 +437,12 @@
 
     <div class="grid-2">
       <div>
-        <label>Nom de votre entreprise / structure</label>
+        <label for="entreprise">Nom de votre entreprise / structure</label>
         <input id="entreprise" type="text" placeholder="Ex. Groupe Horizon Bénin" oninput="majApercu()">
       </div>
       <div>
-        <label>Activité / Slogan court</label>
+        <label for="slogan">Activité / Slogan court</label>
         <input id="slogan" type="text" placeholder="Ex. Conseil, Formation &amp; Solutions Digitales" oninput="majApercu()">
       </div>
       <div>
-        <label>Adresse physique (Ville, Quartier, Rue)</label>
-        <input id="adresse" type="text" placeholder="Ex. Haie Vive, Cotonou — Bénin" oninput="majApercu()">
-      </div>
-      <div>
-        <label>Téléphone / WhatsApp entreprise</label>
-        <input id="telEnt" type="text" placeholder="Ex. +229 01 97 00 00 00" oninput="majApercu()">
-      </div>
-      <div>
+        <label for="adresse">Adresse physique (Ville, Quartier, Rue)</label>
