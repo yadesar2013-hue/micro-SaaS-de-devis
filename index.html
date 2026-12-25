@@ -3,179 +3,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devis et Relances FCFA</title>
+<title>Devis &amp; Facture Pro Forma — Bénin (FCFA)</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #f4f6f8; color: #1a202c; margin: 0; padding: 16px; }
-  .box { max-width: 800px; margin: 0 auto; background: #fff; padding: 18px; border-radius: 10px; border: 1px solid #dce1e7; }
-  h1 { font-size: 20px; margin-top: 0; color: #0f5c4d; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-  label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
-  input, select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-  .row { display: grid; grid-template-columns: 2fr 0.7fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
-  @media (max-width: 600px) { .row { grid-template-columns: 1fr 1fr; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px; } }
-  button { padding: 10px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
-  .btn-add { background: #e2e8f0; color: #1a202c; }
-  .btn-del { background: #fee2e2; color: #b91c1c; }
-  .btn-wa { background: #16a34a; color: #fff; }
-  .btn-rel { background: #d97706; color: #fff; }
-  .btn-pdf { background: #0f5c4d; color: #fff; }
-  .total { background: #ecfdf5; padding: 12px; border-radius: 8px; font-size: 18px; font-weight: bold; display: flex; justify-content: space-between; margin: 14px 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  @media print { .no-print { display: none; } .box { border: none; } }
+  :root {
+    --brand: #ed5312;
+    --brand-dark: #c94108;
+    --brand-light: #fff4ef;
+    --navy: #162338;
+    --bg: #f1f4f9;
+    --card: #ffffff;
+    --border: #dce3ec;
+    --text: #1e293b;
+    --muted: #64748b;
+    --wa: #16a34a;
+    --warn: #d97706;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .topbar {
+    background: linear-gradient(135deg, var(--navy) 0%, #243757 100%);
+    color: #fff;
+    padding: 18px 20px;
+    border-bottom: 4px solid var(--brand);
+  }
+
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .topbar p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 18px auto 40px;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  .card-title {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #eef2f6;
+    padding-bottom: 8px;
+  }
+
+  .pill {
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 680px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(237, 83, 18, 0.2);
+    border-color: var(--brand);
+  }
+
+  .logo-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    background: var(--brand-light);
+    border: 1px dashed var(--brand);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .logo-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px;
+  }
+
+  .logo-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 2.3fr 0.7fr 1.1fr auto;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .row input:first-child { grid-column: 1 / -1; }
+    .row button { grid-column: 1 / -1; }
+  }
+
+  button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-brand { background: var(--brand); color: #fff; }
+  .btn-brand:hover { background: var(--brand-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-rel { background: var(--warn); color: #fff; }
+  .btn-light { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); }
+  .btn-del { background: #fee2e2; color: #b91c1c; padding: 9px 12px; }
+
+  .total-bar {
+    background: linear-gradient(90deg, var(--navy), #243757);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 14px 0;
+    border-left: 5px solid var(--brand);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Aperçu visuel du document (écran + impression PDF) */
+  .doc-sheet {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .doc-banner {
+    height: 8px;
+    background: linear-gradient(90deg, var(--brand), var(--navy));
+  }
+
+  .doc-body {
+    padding: 24px;
+  }
+
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .doc-company {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    max-width: 58%;
+  }
+
+  @media (max-width: 640px) {
+    .doc-company { max-width: 100%; }
+  }
+
+  .doc-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #eef2f6;
+    padding: 4px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .doc-company h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+
+  .doc-meta-lines {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .doc-badge-box {
+    text-align: right;
+  }
+
+  .doc-type-tag {
+    display: inline-block;
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    border: 1px solid rgba(237, 83, 18, 0.3);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 5px 12px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .doc-client-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--brand);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+
+  .doc-table th {
+    background: var(--navy);
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .doc-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+  }
+
+  .doc-table tr:nth-child(even) td {
+    background: #fafbfc;
+  }
+
+  .right { text-align: right !important; }
+
+  .doc-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+
+  .doc-total-card {
+    background: var(--brand-light);
+    border: 1px solid rgba(237, 83, 18, 0.35);
+    border-radius: 8px;
+    padding: 10px 18px;
+    min-width: 250px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+
+  .doc-footer {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .container { margin: 0; padding: 0; max-width: 100%; }
+    .doc-sheet { box-shadow: none; border: none; }
+  }
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>Devis &amp; Relances WhatsApp (FCFA)</h1>
 
-  <div class="grid">
+<div class="topbar no-print">
+  <div class="topbar-inner">
     <div>
-      <label>Type de document</label>
-      <select id="typeDoc">
-        <option value="Devis">Devis</option>
-        <option value="Pré-facture">Pré-facture</option>
-        <option value="Reçu">Reçu de paiement</option>
-      </select>
+      <h1>Générateur de Devis &amp; Facture Pro Forma</h1>
+      <p>Interface professionnelle en FCFA · Export PDF &amp; envoi WhatsApp instantané</p>
     </div>
-    <div>
-      <label>Votre entreprise</label>
-      <input id="entreprise" type="text" placeholder="Ex. Studio Cotonou">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <label for="accentColor" style="color:#fff; margin:0; font-size:0.8rem;">Couleur :</label>
+      <input id="accentColor" type="color" value="#ed5312" style="width:42px; height:34px; padding:2px; border-radius:6px; cursor:pointer;" oninput="changerCouleur(this.value)">
     </div>
-    <div>
-      <label>Nom du client</label>
-      <input id="client" type="text" placeholder="Ex. Entreprise Bénin">
-    </div>
-    <div>
-      <label>WhatsApp client (+229 01...)</label>
-      <input id="tel" type="tel" placeholder="Ex. 0197000000">
-    </div>
-    <div>
-      <label>Votre numéro MoMo / Moov</label>
-      <input id="momo" type="text" placeholder="Ex. MTN MoMo 01 97 00 00 00">
-    </div>
-    <div>
-      <label>Échéance</label>
-      <input id="echeance" type="date">
-    </div>
-  </div>
-
-  <div id="lignes"></div>
-
-  <div class="no-print">
-    <button type="button" class="btn-add" onclick="ajouterLigne()">+ Ajouter une ligne</button>
-  </div>
-
-  <div class="total">
-    <span>Total général</span>
-    <span id="totalAffiche">0 FCFA</span>
-  </div>
-
-  <div class="actions no-print">
-    <button type="button" class="btn-pdf" onclick="window.print()">Imprimer / PDF</button>
-    <button type="button" class="btn-wa" onclick="envoyerWA('devis')">Envoyer sur WhatsApp</button>
-    <button type="button" class="btn-rel" onclick="envoyerWA('relance')">Relancer sur WhatsApp</button>
   </div>
 </div>
 
-<script>
-var liste = [
-  { nom: "Prestation principale", qte: 1, prix: 25000 }
-];
+<div class="container">
 
-function formater(n) {
-  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
-}
+  <!-- BLOC 1 : IDENTITÉ ENTREPRISE -->
+  <section class="card no-print">
+    <h2 class="card-title"><span class="pill">1</span> Votre entreprise (mémorisée automatiquement)</h2>
 
-function calculer() {
-  var total = 0;
-  for (var i = 0; i < liste.length; i++) {
-    total += (Number(liste[i].qte) || 0) * (Number(liste[i].prix) || 0);
-  }
-  document.getElementById("totalAffiche").textContent = formater(total);
-  return total;
-}
+    <div class="logo-box">
+      <div class="logo-preview" id="logoPreview">Aucun logo</div>
+      <div style="flex:1; min-width:200px;">
+        <label for="logoInput">Logo de l'entreprise (PNG ou JPG)</label>
+        <input id="logoInput" type="file" accept="image/*" onchange="chargerLogo(event)">
+      </div>
+      <button type="button" class="btn-light" onclick="effacerLogo()">Retirer le logo</button>
+    </div>
 
-function afficher() {
-  var zone = document.getElementById("lignes");
-  zone.innerHTML = "";
-  for (var i = 0; i < liste.length; i++) {
-    var div = document.createElement("div");
-    div.className = "row";
-    div.innerHTML =
-      '<input type="text" value="' + liste[i].nom + '" placeholder="Produit ou service" oninput="modifier(' + i + ', \'nom\', this.value)">' +
-      '<input type="number" value="' + liste[i].qte + '" min="0" oninput="modifier(' + i + ', \'qte\', this.value)">' +
-      '<input type="number" value="' + liste[i].prix + '" min="0" step="100" oninput="modifier(' + i + ', \'prix\', this.value)">' +
-      '<button type="button" class="btn-del no-print" onclick="supprimer(' + i + ')">X</button>';
-    zone.appendChild(div);
-  }
-  calculer();
-}
-
-function modifier(i, champ, val) {
-  liste[i][champ] = val;
-  calculer();
-}
-
-function ajouterLigne() {
-  liste.push({ nom: "", qte: 1, prix: 0 });
-  afficher();
-}
-
-function supprimer(i) {
-  if (liste.length > 1) {
-    liste.splice(i, 1);
-  } else {
-    liste[0] = { nom: "", qte: 1, prix: 0 };
-  }
-  afficher();
-}
-
-function numeroBenin(raw) {
-  var d = String(raw || "").replace(/\D/g, "");
-  if (d.indexOf("00229") === 0) d = d.slice(2);
-  if (d.indexOf("229") === 0) return d;
-  if (d.length === 10 && d.indexOf("01") === 0) return "229" + d;
-  if (d.length === 8) return "22901" + d;
-  return d;
-}
-
-function envoyerWA(mode) {
-  var tel = numeroBenin(document.getElementById("tel").value);
-  if (!tel) {
-    alert("Entrez le numéro WhatsApp du client (ex. 01 97 00 00 00).");
-    return;
-  }
-  var ent = document.getElementById("entreprise").value || "Notre entreprise";
-  var cli = document.getElementById("client").value || "Client";
-  var doc = document.getElementById("typeDoc").value;
-  var momo = document.getElementById("momo").value;
-  var ech = document.getElementById("echeance").value;
-  var total = formater(calculer());
-
-  var details = "";
-  for (var i = 0; i < liste.length; i++) {
-    var st = (Number(liste[i].qte) || 0) * (Number(liste[i].prix) || 0);
-    details += "- " + (liste[i].nom || "Article") + " (x" + liste[i].qte + ") : " + formater(st) + "\n";
-  }
-
-  var msg = "";
-  if (mode === "relance") {
-    msg = "Bonjour " + cli + ",\nRappel courtois concernant votre " + doc.toLowerCase() + " de " + total +
-      (ech ? " (échéance : " + ech + ")" : "") + ".\n" +
-      (momo ? "Règlement : " + momo + "\n" : "") +
-      "Merci — " + ent;
-  } else {
-    msg = "Bonjour " + cli + ",\nVoici votre " + doc.toLowerCase() + " (" + ent + ") :\n" +
-      details + "Total : " + total + "\n" +
-      (momo ? "Règlement : " + momo + "\n" : "") +
-      "Disponible pour validation.";
-  }
-
-  window.open("https://wa.me" + tel + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
-afficher();
-</script>
-</body>
-</html>
+    <div class="grid-2">
+      <div>
+        <label>Nom de votre entreprise / structure</label>
+        <input id="entreprise" type="text" placeholder="Ex. Groupe Horizon Bénin" oninput="majApercu()">
+      </div>
+      <div>
+        <label>Activité / Slogan court</label>
+        <input id="slogan" type="text" placeholder="Ex. Conseil, Formation &amp; Solutions Digitales" oninput="majApercu()">
+      </div>
+      <div>
+        <label>Adresse physique (Ville, Quartier, Rue)</label>
+        <input id="adresse" type="text" placeholder="Ex. Haie Vive, Cotonou — Bénin" oninput="majApercu()">
+      </div>
+      <div>
+        <label>Téléphone / WhatsApp entreprise</label>
+        <input id="telEnt" type="text" placeholder="Ex. +229 01 97 00 00 00" oninput="majApercu()">
+      </div>
+      <div>
